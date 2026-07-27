@@ -1,0 +1,31 @@
+# Without this file, npm falls back to .gitignore to decide what to publish,
+# which would strip out dist/ (needed at runtime) since it's gitignored.
+# This file takes over publish-time exclusions instead; the package.json
+# "files" allowlist (dist, bin, src/parsers/applescript) is the real source
+# of truth for what ships.
+
+# TypeScript sources are compiled into dist/ before publishing.
+src/**/*.ts
+
+# Development tooling
+scripts/
+tsconfig.json
+.prettierrc
+.prettierignore
+*.tsbuildinfo
+coverage/
+node_modules/
+
+# Editor/OS
+.vscode/
+.DS_Store
+
+# Logs & env
+*.log
+npm-debug.log*
+.env
+
+# Git
+.git/
+.github/
+.gitignore

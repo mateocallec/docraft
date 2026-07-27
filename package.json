@@ -1,0 +1,62 @@
+{
+  "name": "docraft",
+  "version": "0.1.0",
+  "description": "CLI tool that detects {{PLACEHOLDER}} fields in docx, odt, pages, pdf and markdown documents and fills them in interactively or via automation.",
+  "keywords": [
+    "cli",
+    "docx",
+    "odt",
+    "pages",
+    "pdf",
+    "markdown",
+    "template",
+    "placeholder",
+    "document-generation"
+  ],
+  "homepage": "https://github.com/mateocallec/docraft#readme",
+  "bugs": {
+    "url": "https://github.com/mateocallec/docraft/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mateocallec/docraft.git"
+  },
+  "license": "MIT",
+  "author": "Mateo Callec (https://mateocallec.com)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "docraft": "./bin/docraft.js"
+  },
+  "files": [
+    "dist",
+    "bin"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+    "dev": "tsx src/cli.ts",
+    "start": "node bin/docraft.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "env-paths": "^3.0.0",
+    "jszip": "^3.10.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.7.76",
+    "prompts": "^2.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/prompts": "^2.4.9",
+    "prettier": "^3.4.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
